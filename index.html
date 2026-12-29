@@ -1,0 +1,3776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- iPhone Safari Viewport & Safe Area Optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RupeeFlow" />
+  <meta name="theme-color" content="#2563EB" />
+
+  <!-- Geometric Triangle-Grid Brand App Icon (Auto-upgraded to PNG for iOS Safari Home Screen) -->
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231D4ED8'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%2360A5FA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23bg)'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpolygon points='50,38 30,64 70,64'/%3E%3Cpolygon points='50,64 30,90 70,90'/%3E%3Cpolygon points='50,90 30,116 70,116'/%3E%3Cpolygon points='50,116 30,142 70,142'/%3E%3Cpolygon points='70,38 110,38 90,64'/%3E%3Cpolygon points='70,64 110,64 90,90'/%3E%3Cpolygon points='70,90 110,90 90,116'/%3E%3Cpolygon points='70,116 110,116 90,142'/%3E%3Cpolygon points='130,38 110,64 150,64'/%3E%3Cpolygon points='130,64 110,90 150,90'/%3E%3Cpolygon points='130,90 110,116 150,116'/%3E%3Cpolygon points='130,116 110,142 150,142'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231D4ED8'/%3E%3Cstop offset='55%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%2360A5FA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpolygon points='50,38 30,64 70,64'/%3E%3Cpolygon points='50,64 30,90 70,90'/%3E%3Cpolygon points='50,90 30,116 70,116'/%3E%3Cpolygon points='50,116 30,142 70,142'/%3E%3Cpolygon points='70,38 110,38 90,64'/%3E%3Cpolygon points='70,64 110,64 90,90'/%3E%3Cpolygon points='70,90 110,90 90,116'/%3E%3Cpolygon points='70,116 110,116 90,142'/%3E%3Cpolygon points='130,38 110,64 150,64'/%3E%3Cpolygon points='130,64 110,90 150,90'/%3E%3Cpolygon points='130,90 110,116 150,116'/%3E%3Cpolygon points='130,116 110,142 150,142'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <title>RupeeFlow — Expense Manager</title>
+
+  <style>
+    /* =====================================================================
+       1. APPLE.COM MINIMALIST DESIGN TOKENS & BASE RESET
+       ===================================================================== */
+    :root {
+      --primary: #2563EB;
+      --primary-light: #60A5FA;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F2F7;
+      --text: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-muted: #86868B;
+      --border: rgba(0, 0, 0, 0.06);
+      --expense: #E11D48;
+      --expense-soft: rgba(225, 29, 72, 0.10);
+      --income: #059669;
+      --income-soft: rgba(5, 150, 105, 0.11);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-float: 0 12px 28px -6px rgba(37, 99, 235, 0.42);
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+      padding: 0;
+      touch-action: manipulation;
+      transition: transform 0.16s var(--spring), background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       2. APP SHELL & TAB VISIBILITY (ENSURES HERO IS HOME-ONLY)
+       ===================================================================== */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    .tab-view {
+      display: none;
+      animation: tabFadeIn 0.28s var(--spring);
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-pad {
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       3. UNIFIED BLUE-TO-WHITE HERO HEADER (HOME TAB ONLY — APPLE MINIMAL)
+       ===================================================================== */
+    .hero-header {
+      background: linear-gradient(
+        180deg,
+        #1D4ED8 0%,
+        #2563EB 26%,
+        #3B82F6 44%,
+        #DBEAFE 57%,
+        #FFFFFF 67%,
+        #FFFFFF 100%
+      );
+      color: var(--text);
+      padding: calc(env(safe-area-inset-top) + 14px) 20px 22px;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px -16px rgba(37, 99, 235, 0.20), 0 1px 0 rgba(37, 99, 235, 0.08);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.09);
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -90px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-mark-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, transform 0.16s var(--spring);
+    }
+
+    .brand-mark-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .month-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 6px;
+      color: #FFFFFF;
+    }
+
+    .month-pill-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .month-pill-arrow:active {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .month-pill-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    }
+
+    .sync-pill.needs-backup .sync-dot {
+      background: #FBBF24;
+      animation: pulseAmber 1.6s infinite;
+    }
+
+    @keyframes pulseAmber {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+
+    /* Merged 2-column horizontal summary row */
+    .hero-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      padding: 6px 2px 14px;
+    }
+
+    .hero-balance-left {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .hero-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.84);
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .hero-amount {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-compare {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Transparent, background-free Income & Expense stack on right */
+    .hero-ie-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .ie-inline-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .ie-inline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 2px;
+    }
+
+    .ie-dot {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .ie-dot.inc { color: #6EE7B7; }
+    .ie-dot.exp { color: #FDA4AF; }
+
+    .ie-inline-val {
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+      line-height: 1.15;
+      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.16);
+    }
+
+    .ie-inline-val.inc { color: #D1FAE5; }
+    .ie-inline-val.exp { color: #FFE4E6; }
+
+    /* Daily Spend Graph seamlessly embedded inside the unified Home hero */
+    .hero-graph-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.05) 100%);
+      margin: 10px 0 18px;
+    }
+
+    .hero-graph-section {
+      position: relative;
+      z-index: 2;
+      padding-top: 4px;
+    }
+
+    .graph-range-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .range-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .range-nav-btn:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .range-center {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .range-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .link-btn {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    /* Compact Sync Pill for Sub-Page Headers */
+    .sub-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .sub-sync-pill.needs-backup .sync-dot {
+      background: #FBBF24;
+      animation: pulseAmber 1.6s infinite;
+    }
+
+    /* =====================================================================
+       4. SUB-PAGE HEADERS & CARDS
+       ===================================================================== */
+    .page-header {
+      padding: calc(env(safe-area-inset-top) + 18px) 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .range-total {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--expense);
+      margin-top: 2px;
+    }
+
+    .spline-wrap {
+      position: relative;
+      width: 100%;
+      height: 205px;
+      margin: 8px 0 12px;
+      touch-action: pan-y;
+    }
+
+    .spline-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .spline-path {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLine 0.9s var(--spring) forwards;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .spline-area {
+      opacity: 0;
+      animation: fadeArea 0.7s ease 0.2s forwards;
+    }
+
+    @keyframes fadeArea {
+      to { opacity: 1; }
+    }
+
+    .graph-tooltip {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+      padding: 6px 12px;
+      text-align: center;
+      pointer-events: none;
+      transition: left 0.18s var(--spring), opacity 0.18s ease;
+      z-index: 5;
+      min-width: 96px;
+    }
+
+    .graph-tooltip-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .graph-tooltip-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .period-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .period-pill {
+      height: 36px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .period-pill.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* =====================================================================
+       6. TRANSACTIONS LIST & DATE GROUPS
+       ===================================================================== */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .date-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .date-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      cursor: pointer;
+      transition: transform 0.16s var(--spring), background-color 0.15s ease;
+    }
+
+    .tx-row:active {
+      transform: scale(0.98);
+      background: var(--surface-subtle);
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .tx-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tx-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+
+    .tx-amount.expense { color: var(--expense); }
+    .tx-amount.income { color: var(--income); }
+
+    /* =====================================================================
+       7. REPORT TAB (DONUT CHART & MONTHLY/YEARLY DUAL BARS)
+       ===================================================================== */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 15px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      height: 40px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(17, 24, 39, 0.08);
+    }
+
+    .donut-container {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      margin: 6px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .donut-slice {
+      fill: none;
+      stroke-width: 28;
+      stroke-linecap: round;
+      cursor: pointer;
+      transform-origin: 134px 134px;
+      transition: transform 0.24s var(--bounce), stroke-width 0.24s var(--spring), opacity 0.22s ease, filter 0.22s ease;
+    }
+
+    .donut-slice.highlighted {
+      stroke-width: 32;
+      transform: scale(1.045);
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
+    }
+
+    .donut-badges-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .donut-badge {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: #FFFFFF;
+      color: #1E293B;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.11), 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.22s var(--spring), opacity 0.22s ease;
+    }
+
+    .donut-badge.up { color: #0F172A; }
+    .donut-badge.down { color: #475569; }
+    .donut-badge.dimmed { opacity: 0.35; transform: translate(-50%, -50%) scale(0.92); }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 24px;
+      max-width: 150px;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .donut-center-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--text);
+      line-height: 1.12;
+    }
+
+    .donut-center-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .donut-callout {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Floating Cursor-Following Tooltip for Category Donut */
+    .donut-cursor-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 260;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #FFFFFF;
+      padding: 9px 13px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translate(-50%, -115%) scale(0.94);
+      transition: opacity 0.16s ease, transform 0.16s var(--spring);
+      min-width: 136px;
+    }
+
+    .donut-cursor-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -115%) scale(1);
+    }
+
+    .dct-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 3px;
+    }
+
+    .dct-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dct-val {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dct-pct {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93C5FD;
+    }
+
+    .cat-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cat-break-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .cat-break-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-break-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cat-break-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cat-break-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .cat-break-right {
+      text-align: right;
+    }
+
+    .cat-break-val {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .cat-break-pct {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(17, 24, 39, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s var(--spring);
+    }
+
+    /* Dual-Bar Monthly/Yearly Chart */
+    .bar-chart-wrap {
+      width: 100%;
+      height: 190px;
+      position: relative;
+      margin: 12px 0;
+    }
+
+    .bar-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .history-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .period-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .period-summary-row:active {
+      transform: scale(0.98);
+    }
+
+    /* =====================================================================
+       8. HISTORY TAB FILTERS
+       ===================================================================== */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0 14px;
+      height: 48px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .chip-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* =====================================================================
+       9. MANAGE TAB (BACKUP & CUSTOM CATEGORIES)
+       ===================================================================== */
+    .btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-dark {
+      background: #111827;
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-danger-soft {
+      background: var(--expense-soft);
+      color: var(--expense);
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-full {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .cat-manage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cat-manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+    }
+
+    /* =====================================================================
+       10. FIXED iOS BOTTOM NAVIGATION BAR + CENTER FAB
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      display: grid;
+      grid-template-columns: 1fr 1fr 64px 1fr 1fr;
+      align-items: center;
+      z-index: 90;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    /* Home Screen App Icon Preview Card */
+    .app-icon-showcase {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-icon-preview {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #60A5FA 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .app-icon-preview svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+
+    .nav-btn svg {
+      width: 23px;
+      height: 23px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .fab-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .fab-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-float);
+      margin-top: -28px;
+      border: 4px solid var(--bg);
+    }
+
+    .fab-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* =====================================================================
+       11. ADD TRANSACTION FULL-HEIGHT TACTILE iOS SHEET
+       ===================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .add-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      background: var(--surface);
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      padding: 14px 18px calc(env(safe-area-inset-bottom) + 18px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(100%);
+      transition: transform 0.36s var(--spring);
+      overflow-y: auto;
+    }
+
+    .sheet-backdrop.open .add-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .close-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      font-size: 20px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .type-pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .type-pill-toggle.expense {
+      background: rgba(255, 118, 87, 0.16);
+      color: #E85D3F;
+    }
+
+    .type-pill-toggle.income {
+      background: rgba(16, 185, 129, 0.16);
+      color: #059669;
+    }
+
+    .amount-stage {
+      text-align: center;
+      padding: 14px 0 8px;
+    }
+
+    .amount-input-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      max-width: 100%;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: var(--surface-subtle);
+      border: 1.5px solid transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .amount-input-wrap:focus-within {
+      background: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .amount-currency {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      line-height: 1;
+    }
+
+    .amount-input {
+      width: 190px;
+      max-width: 68vw;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      color: var(--text);
+      text-align: left;
+      line-height: 1.1;
+      -moz-appearance: textfield;
+    }
+
+    .amount-input::-webkit-outer-spin-button,
+    .amount-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .amount-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    .amount-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .meta-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill {
+      flex: 1;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      position: relative;
+    }
+
+    .meta-pill input[type="date"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .note-field {
+      width: 100%;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 0 14px;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .note-field:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Horizontal Category Carousel */
+    .carousel-section {
+      margin-bottom: 10px;
+    }
+
+    .cat-carousel {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 8px 4px;
+      scrollbar-width: none;
+    }
+
+    .cat-carousel::-webkit-scrollbar { display: none; }
+
+    .carousel-item {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      border: 2px solid transparent;
+      transition: transform 0.22s var(--bounce), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .carousel-item.selected {
+      transform: scale(1.14);
+      box-shadow: 0 8px 18px rgba(17, 24, 39, 0.12);
+    }
+
+    .carousel-add-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 22px;
+      font-weight: 600;
+      flex-shrink: 0;
+      border: 1.5px dashed rgba(17, 24, 39, 0.2);
+    }
+
+    .selected-cat-caption {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      min-height: 18px;
+    }
+
+    .save-tx-btn {
+      width: 100%;
+      height: 54px;
+      border-radius: 18px;
+      background: #111827;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* =====================================================================
+       12. DIALOG MODALS (ADD CATEGORY, ACTION SHEET, CONFIRM)
+       ===================================================================== */
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 20px 18px calc(env(safe-area-inset-bottom) + 20px);
+      transform: translateY(100%);
+      transition: transform 0.32s var(--spring);
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .sheet-backdrop.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .emoji-opt {
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+    }
+
+    .emoji-opt.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .color-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 18px;
+    }
+
+    .color-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+    }
+
+    .color-swatch.active {
+      border-color: #111827;
+      transform: scale(1.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: rgba(17, 24, 39, 0.94);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      z-index: 300;
+      transition: transform 0.32s var(--spring), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       13. FULL-SCREEN CIRCULAR ZOOM-OUT -> TOP-LEFT ICON ANIMATION
+       ===================================================================== */
+    body.is-launching {
+      overflow: hidden;
+    }
+
+    body.is-launching #homeBrandBtn {
+      opacity: 0;
+    }
+
+    .launch-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: auto;
+      transition: opacity 0.22s ease;
+    }
+
+    .launch-splash-bg {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #60A5FA 100%);
+      will-change: clip-path;
+    }
+
+    .launch-splash-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 58%);
+    }
+
+    .launch-logo-wrap {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 112px;
+      height: 112px;
+      margin-left: -56px;
+      margin-top: -56px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      animation: splashLogoPop 0.36s var(--bounce) both;
+    }
+
+    .launch-logo-wrap svg {
+      width: 66px;
+      height: 66px;
+      display: block;
+      filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.18));
+    }
+
+    .launch-wordmark {
+      position: fixed;
+      top: calc(50% + 72px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      opacity: 0.96;
+      white-space: nowrap;
+      transition: opacity 0.24s ease, transform 0.28s var(--spring);
+    }
+
+    .launch-splash.stage-circle {
+      pointer-events: none;
+    }
+
+    .launch-splash.stage-circle .launch-wordmark {
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .launch-splash.stage-circle .launch-logo-wrap {
+      animation: none;
+    }
+
+    .launch-splash.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes splashLogoPop {
+      from { opacity: 0; transform: scale(0.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .launch-splash,
+      .launch-splash-bg,
+      .launch-logo-wrap,
+      .launch-wordmark {
+        animation: none !important;
+        transition-duration: 0.2s !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-launching">
+  <!-- Full-Screen Launch Splash Overlay -->
+  <div class="launch-splash" id="launchSplash" aria-hidden="true">
+    <div class="launch-splash-bg" id="launchSplashBg"></div>
+    <div class="launch-logo-wrap" id="launchLogoWrap">
+      <svg viewBox="0 0 120 104" fill="#FFFFFF">
+        <polygon points="20,0 0,26 40,26"/>
+        <polygon points="20,26 0,52 40,52"/>
+        <polygon points="20,52 0,78 40,78"/>
+        <polygon points="20,78 0,104 40,104"/>
+        <polygon points="40,0 80,0 60,26"/>
+        <polygon points="40,26 80,26 60,52"/>
+        <polygon points="40,52 80,52 60,78"/>
+        <polygon points="40,78 80,78 60,104"/>
+        <polygon points="100,0 80,26 120,26"/>
+        <polygon points="100,26 80,52 120,52"/>
+        <polygon points="100,52 80,78 120,78"/>
+        <polygon points="100,78 80,104 120,104"/>
+      </svg>
+    </div>
+    <div class="launch-wordmark">RupeeFlow</div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- =================================================================
+         TAB 1: HOME
+         ================================================================= -->
+    <section id="tab-home" class="tab-view active">
+      <header class="hero-header">
+        <div class="hero-top-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="brand-mark-btn" id="homeBrandBtn" title="RupeeFlow App Icon" aria-label="RupeeFlow">
+              <svg viewBox="0 0 120 104" fill="#FFFFFF" aria-hidden="true">
+                <polygon points="20,0 0,26 40,26"/>
+                <polygon points="20,26 0,52 40,52"/>
+                <polygon points="20,52 0,78 40,78"/>
+                <polygon points="20,78 0,104 40,104"/>
+                <polygon points="40,0 80,0 60,26"/>
+                <polygon points="40,26 80,26 60,52"/>
+                <polygon points="40,52 80,52 60,78"/>
+                <polygon points="40,78 80,78 60,104"/>
+                <polygon points="100,0 80,26 120,26"/>
+                <polygon points="100,26 80,52 120,52"/>
+                <polygon points="100,52 80,78 120,78"/>
+                <polygon points="100,78 80,104 120,104"/>
+              </svg>
+            </button>
+            <div class="month-pill">
+              <button class="month-pill-arrow" id="homePrevMonth" aria-label="Previous Month">‹</button>
+              <span class="month-pill-text" id="homeMonthLabel">December 2026</span>
+              <button class="month-pill-arrow" id="homeNextMonth" aria-label="Next Month">›</button>
+            </div>
+          </div>
+          <button class="sync-pill" id="heroSyncPill" title="Local File Backup Status">
+            <span class="sync-dot"></span>
+            <span id="heroSyncText">Synced</span>
+          </button>
+        </div>
+
+        <div class="hero-summary-row">
+          <div class="hero-balance-left">
+            <div class="hero-label">Net Balance</div>
+            <div class="hero-amount" id="heroBalance">₹0</div>
+            <div class="hero-compare" id="heroCompare">Calculating...</div>
+          </div>
+
+          <div class="hero-ie-right">
+            <div class="ie-inline-item">
+              <div class="ie-inline-label"><span class="ie-dot inc">↓</span>Income</div>
+              <div class="ie-inline-val inc" id="heroIncome">₹0</div>
+            </div>
+            <div class="ie-inline-item">
+              <div class="ie-inline-label"><span class="ie-dot exp">↑</span>Expense</div>
+              <div class="ie-inline-val exp" id="heroExpense">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Spend Spline Graph inside the unified Home top section -->
+        <div class="hero-graph-divider"></div>
+        <div class="hero-graph-section">
+          <div class="graph-range-bar">
+            <button class="range-nav-btn" id="graphPrevBtn" aria-label="Previous Range">‹</button>
+            <div class="range-center">
+              <div class="range-title" id="graphRangeLabel">Dec 01 – 31, 2026</div>
+              <div class="range-total" id="graphRangeTotal">₹0</div>
+            </div>
+            <button class="range-nav-btn" id="graphNextBtn" aria-label="Next Range">›</button>
+          </div>
+
+          <div class="spline-wrap" id="splineWrap">
+            <div class="graph-tooltip" id="splineTooltip" style="opacity:0;">
+              <div class="graph-tooltip-date" id="splineTipDate">—</div>
+              <div class="graph-tooltip-val" id="splineTipVal">₹0</div>
+            </div>
+            <svg class="spline-svg" id="splineSvg" viewBox="0 0 360 190" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="period-pills" id="graphPeriodPills">
+            <button class="period-pill" data-period="week">Week</button>
+            <button class="period-pill active" data-period="month">Month</button>
+            <button class="period-pill" data-period="year">Year</button>
+            <button class="period-pill" data-period="all">All</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="section-pad">
+        <!-- Recent Transactions Preview -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Recent Transactions</h2>
+            <button class="link-btn" id="seeAllTxBtn">See All</button>
+          </div>
+          <div class="tx-list" id="homeRecentList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 2: REPORT (DONUT + MONTHLY/YEARLY HISTORY)
+         ================================================================= -->
+    <section id="tab-report" class="tab-view">
+      <div class="page-header">
+        <h1 class="page-title">Report</h1>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="month-pill" style="background:var(--surface);border-color:var(--border);color:var(--text);">
+            <button class="month-pill-arrow" id="repPrevMonth" style="color:var(--text);">‹</button>
+            <span class="month-pill-text" id="repMonthLabel">Dec 2026</span>
+            <button class="month-pill-arrow" id="repNextMonth" style="color:var(--text);">›</button>
+          </div>
+          <button class="sub-sync-pill" data-sync-pill title="Backup Status"><span class="sync-dot"></span></button>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <!-- Expenses vs Income Segmented Toggle -->
+        <div class="segmented">
+          <button class="seg-btn active" id="repTypeExpense">Expenses</button>
+          <button class="seg-btn" id="repTypeIncome">Income</button>
+        </div>
+
+        <!-- Category Donut Chart Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title" id="donutTitle">Spend by Category</h2>
+            <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Hover or tap</span>
+          </div>
+
+          <div class="donut-container" id="donutContainer">
+            <svg class="donut-svg" id="donutSvg" viewBox="0 0 268 268"></svg>
+            <div class="donut-badges-layer" id="donutBadgesLayer"></div>
+            <div class="donut-center">
+              <div class="donut-center-val" id="donutCenterVal">₹0</div>
+              <div class="donut-center-label" id="donutCenterLabel">Total Spend</div>
+              <div class="donut-callout" id="donutCallout" style="display:none;">0%</div>
+            </div>
+          </div>
+
+          <div class="cat-breakdown-list" id="catBreakdownList"></div>
+        </div>
+
+        <!-- Monthly & Yearly History Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Monthly & Yearly History</h2>
+            <div id="histYearNav" style="display:flex;align-items:center;gap:6px;">
+              <button class="range-nav-btn" id="repPrevYear" style="width:28px;height:28px;font-size:14px;">‹</button>
+              <span id="repYearLabel" style="font-size:13.5px;font-weight:800;">2026</span>
+              <button class="range-nav-btn" id="repNextYear" style="width:28px;height:28px;font-size:14px;">›</button>
+            </div>
+          </div>
+
+          <div class="segmented" style="margin-bottom:12px;">
+            <button class="seg-btn active" id="histModeMonthly">Monthly</button>
+            <button class="seg-btn" id="histModeYearly">Yearly</button>
+          </div>
+
+          <div class="bar-legend">
+            <span><i class="legend-dot" style="background:var(--primary);"></i>Income</span>
+            <span><i class="legend-dot" style="background:var(--expense);"></i>Expense</span>
+          </div>
+
+          <div class="bar-chart-wrap" id="barChartWrap">
+            <div class="graph-tooltip" id="barTooltip" style="opacity:0;top:-6px;">
+              <div class="graph-tooltip-date" id="barTipLabel">—</div>
+              <div class="graph-tooltip-val" id="barTipVal" style="font-size:12px;">—</div>
+            </div>
+            <svg id="barChartSvg" style="width:100%;height:100%;" viewBox="0 0 360 180"></svg>
+          </div>
+
+          <div class="history-summary-list" id="historySummaryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 3: HISTORY
+         ================================================================= -->
+    <section id="tab-history" class="tab-view">
+      <div class="page-header">
+        <h1 class="page-title">History</h1>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <select id="histPeriodSelect" style="height:36px;border-radius:12px;border:1px solid var(--border);background:var(--surface);padding:0 10px;font-size:13px;font-weight:700;color:var(--text);">
+            <option value="month">This Month</option>
+            <option value="year">This Year</option>
+            <option value="all">All Time</option>
+          </select>
+          <button class="sub-sync-pill" data-sync-pill title="Backup Status"><span class="sync-dot"></span></button>
+        </div>
+      </div>
+
+      <div class="section-pad">
+        <div class="search-box">
+          <span style="font-size:16px;opacity:0.55;">🔍</span>
+          <input id="historySearch" type="search" placeholder="Search notes, categories, UPI..." />
+        </div>
+
+        <div class="chip-scroll" id="historyTypeChips">
+          <button class="filter-chip active" data-type="all">All</button>
+          <button class="filter-chip" data-type="expense">Expenses</button>
+          <button class="filter-chip" data-type="income">Income</button>
+        </div>
+
+        <div class="chip-scroll" id="historyCatChips"></div>
+
+        <div id="historyGroupedList"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 4: MANAGE (LOCAL FILES BACKUP & CUSTOM CATEGORIES)
+         ================================================================= -->
+    <section id="tab-manage" class="tab-view">
+      <div class="page-header">
+        <h1 class="page-title">Manage</h1>
+        <button class="sub-sync-pill" data-sync-pill title="Backup Status">
+          <span class="sync-dot"></span>
+          <span id="manageHeaderSyncText">Synced</span>
+        </button>
+      </div>
+
+      <div class="section-pad">
+        <!-- Permanent iPhone Files Backup Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">iPhone Files Backup</h2>
+            <span id="manageSyncBadge" style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">● Synced</span>
+          </div>
+          <p id="manageSyncMeta" style="margin:0 0 14px;font-size:13px;color:var(--text-secondary);line-height:1.45;"></p>
+
+          <div class="btn-grid">
+            <button class="btn btn-primary btn-full" id="saveJsonBtn">💾 Save to File (.json)</button>
+            <button class="btn btn-soft" id="loadJsonBtn">📂 Load File (.json)</button>
+            <button class="btn btn-soft" id="exportCsvBtn">📊 Export CSV</button>
+          </div>
+          <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
+        </div>
+
+        <!-- Custom Categories Manager -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Categories</h2>
+            <button class="link-btn" id="openAddCatBtn">+ Add New</button>
+          </div>
+          <div class="cat-manage-grid" id="manageCatGrid"></div>
+        </div>
+
+        <!-- Apple Home Screen App Icon Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Home Screen App Icon</h2>
+            <span style="font-size:12px;font-weight:600;color:var(--primary);">iOS Ready</span>
+          </div>
+          <div class="app-icon-showcase">
+            <div class="app-icon-preview" aria-hidden="true">
+              <svg viewBox="0 0 120 104" fill="#FFFFFF">
+                <polygon points="20,0 0,26 40,26"/>
+                <polygon points="20,26 0,52 40,52"/>
+                <polygon points="20,52 0,78 40,78"/>
+                <polygon points="20,78 0,104 40,104"/>
+                <polygon points="40,0 80,0 60,26"/>
+                <polygon points="40,26 80,26 60,52"/>
+                <polygon points="40,52 80,52 60,78"/>
+                <polygon points="40,78 80,78 60,104"/>
+                <polygon points="100,0 80,26 120,26"/>
+                <polygon points="100,26 80,52 120,52"/>
+                <polygon points="100,52 80,78 120,78"/>
+                <polygon points="100,78 80,104 120,104"/>
+              </svg>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:4px;">RupeeFlow Emblem</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.4;margin-bottom:10px;">
+                Automatically set for Safari's <strong>Add to Home Screen</strong>. Download as PNG if you also want a standalone icon file.
+              </div>
+              <button class="btn btn-soft" id="downloadIconBtn" style="min-height:38px;font-size:13px;padding:0 14px;">⬇ Download Icon (.png)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Controls -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Data Controls</h2>
+          </div>
+          <div class="btn-grid">
+            <button class="btn btn-soft" id="loadSampleBtn">✨ Sample Data</button>
+            <button class="btn btn-danger-soft" id="clearAllDataBtn">🗑️ Clear All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FIXED BOTTOM NAVIGATION BAR
+         ================================================================= -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="report">
+        <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        <span>Report</span>
+      </button>
+      <div class="fab-wrap">
+        <button class="fab-btn" id="openAddSheetBtn" aria-label="Add Transaction">+</button>
+      </div>
+      <button class="nav-btn" data-tab="history">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>History</span>
+      </button>
+      <button class="nav-btn" data-tab="manage">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Manage</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 1: ADD / EDIT TRANSACTION TACTILE iOS SHEET
+       =================================================================== -->
+  <div class="sheet-backdrop" id="addSheetBackdrop">
+    <div class="add-sheet">
+      <div>
+        <div class="sheet-top">
+          <button class="close-circle" id="closeAddSheetBtn" aria-label="Close">×</button>
+          <button class="type-pill-toggle expense" id="sheetTypeToggle">↓ Expense</button>
+          <div style="width:38px;"></div>
+        </div>
+
+        <div class="amount-stage">
+          <label class="amount-input-wrap" for="sheetAmountInput">
+            <span class="amount-currency">₹</span>
+            <input
+              id="sheetAmountInput"
+              class="amount-input"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              min="0"
+              placeholder="0"
+              autocomplete="off"
+            />
+          </label>
+          <div class="amount-hint">Enter amount in INR</div>
+        </div>
+
+        <div class="meta-pill-row">
+          <button class="meta-pill" id="sheetModeBtn">📱 UPI</button>
+          <div class="meta-pill">
+            <span>📅</span>
+            <span id="sheetDateLabel">Today</span>
+            <input type="date" id="sheetDateInput" />
+          </div>
+        </div>
+
+        <input class="note-field" id="sheetNoteInput" type="text" maxlength="60" placeholder="Add a note (e.g., Zomato, Metro, Rent)..." />
+
+        <!-- Horizontal Category Carousel -->
+        <div class="carousel-section">
+          <div class="cat-carousel" id="sheetCatCarousel"></div>
+          <div class="selected-cat-caption" id="sheetSelectedCatName">Select category</div>
+        </div>
+      </div>
+
+      <div>
+        <button class="save-tx-btn" id="saveTxBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: ADD CUSTOM CATEGORY SHEET
+       =================================================================== -->
+  <div class="sheet-backdrop" id="addCatBackdrop">
+    <div class="modal-card">
+      <div class="sheet-top">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">New Category</h3>
+        <button class="close-circle" id="closeAddCatBtn">×</button>
+      </div>
+
+      <div class="segmented" style="margin-bottom:14px;">
+        <button class="seg-btn active" id="newCatExpBtn">Expense</button>
+        <button class="seg-btn" id="newCatIncBtn">Income</button>
+      </div>
+
+      <input class="note-field" id="newCatNameInput" type="text" maxlength="24" placeholder="Category name (e.g., Chai, Gym, SIP)" />
+
+      <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">Choose Icon</div>
+      <div class="emoji-grid" id="emojiGrid"></div>
+
+      <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">Choose Color</div>
+      <div class="color-row" id="colorRow"></div>
+
+      <button class="btn btn-primary btn-full" id="saveNewCatBtn">Create Category</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 3: TRANSACTION ACTION SHEET (EDIT / DELETE)
+       =================================================================== -->
+  <div class="sheet-backdrop" id="txActionBackdrop">
+    <div class="modal-card">
+      <div class="sheet-top">
+        <h3 style="margin:0;font-size:17px;font-weight:800;" id="txActionTitle">Transaction</h3>
+        <button class="close-circle" id="closeTxActionBtn">×</button>
+      </div>
+      <p id="txActionMeta" style="margin:0 0 16px;font-size:13.5px;color:var(--text-secondary);"></p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary btn-full" id="editTxActionBtn">✏️ Edit Transaction</button>
+        <button class="btn btn-danger-soft btn-full" id="deleteTxActionBtn">🗑️ Delete Transaction</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 4: CONFIRMATION / IMPORT DIALOG
+       =================================================================== -->
+  <div class="sheet-backdrop" id="confirmBackdrop">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;" id="confirmTitle">Confirm</h3>
+      <p style="margin:0 0 18px;font-size:14px;color:var(--text-secondary);line-height:1.45;" id="confirmDesc"></p>
+      <div style="display:flex;flex-direction:column;gap:10px;" id="confirmActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Floating Cursor-Following Tooltip for Category Donut -->
+  <div class="donut-cursor-tooltip" id="donutCursorTooltip">
+    <div class="dct-top">
+      <span class="dct-dot" id="dctDot"></span>
+      <span id="dctName">Category</span>
+    </div>
+    <div class="dct-val">
+      <span id="dctAmount">₹0</span>
+      <span class="dct-pct" id="dctPct">0%</span>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. FORMATTERS, DEFAULTS & CONSTANTS
+       ===================================================================== */
+    const INR_FMT = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 2
+    });
+
+    const INR_COMPACT = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+
+    const formatINR = (val, compact = false) => {
+      const n = Number(val) || 0;
+      return compact ? INR_COMPACT.format(n) : INR_FMT.format(n);
+    };
+
+    const PAYMENT_MODES = [
+      { id: "UPI", label: "📱 UPI" },
+      { id: "Card", label: "💳 Card" },
+      { id: "Cash", label: "💵 Cash" },
+      { id: "Bank", label: "🏦 Bank" }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: "Food", name: "Food", type: "expense", icon: "🍔", color: "#FF7675", custom: false },
+      { id: "Groceries", name: "Groceries", type: "expense", icon: "🛒", color: "#F59E0B", custom: false },
+      { id: "Transport", name: "Transport", type: "expense", icon: "🚇", color: "#3B82F6", custom: false },
+      { id: "Shopping", name: "Shopping", type: "expense", icon: "🛍️", color: "#EC4899", custom: false },
+      { id: "Bills", name: "Bills", type: "expense", icon: "💡", color: "#8B5CF6", custom: false },
+      { id: "Health", name: "Health", type: "expense", icon: "💊", color: "#10B981", custom: false },
+      { id: "Entertainment", name: "Entertainment", type: "expense", icon: "🎬", color: "#6366F1", custom: false },
+      { id: "Rent", name: "Rent", type: "expense", icon: "🏠", color: "#14B8A6", custom: false },
+      { id: "Salary", name: "Salary", type: "income", icon: "💼", color: "#10B981", custom: false },
+      { id: "Freelance", name: "Freelance", type: "income", icon: "💻", color: "#6C5CE7", custom: false },
+      { id: "Investments", name: "Dividends", type: "income", icon: "📈", color: "#0EA5E9", custom: false },
+      { id: "Refund", name: "Refund", type: "income", icon: "↩️", color: "#F59E0B", custom: false }
+    ];
+
+    const EMOJI_CHOICES = [
+      "☕","🍕","🚗","⛽","✈️","🏋️","📚","🎮","🎁","🐶","🧾","🧴","👕","📱","🏦","💎","🎵","🌿","🩺","🛵","🍿"
+    ];
+
+    const COLOR_CHOICES = [
+      "#6C5CE7","#FF5A5F","#F59E0B","#10B981","#3B82F6","#EC4899","#14B8A6","#8B5CF6","#F97316","#06B6D4"
+    ];
+
+    const DB_NAME = "RupeeFlowDB_v1";
+    const LS_KEY = "rupeeflow_state_v1";
+
+    /* =====================================================================
+       2. APPLICATION STATE
+       ===================================================================== */
+    let db = null;
+    let state = {
+      transactions: [],
+      categories: [...DEFAULT_CATEGORIES],
+      unsavedChanges: false,
+      lastSavedAt: null
+    };
+
+    // UI View State
+    let activeTab = "home";
+    let viewMonth = new Date(2026, 11, 1); // Dec 2026
+    let graphPeriod = "month"; // week | month | year | all
+    let graphAnchor = new Date(2026, 11, 21);
+    let reportType = "expense"; // expense | income
+    let reportHistoryMode = "monthly"; // monthly | yearly
+    let reportYear = 2026;
+    let selectedDonutCat = null;
+
+    // History Filters
+    let histTypeFilter = "all";
+    let histCatFilter = "all";
+    let histPeriodFilter = "month";
+    let histSearchQuery = "";
+
+    // Add / Edit Transaction Sheet State
+    let editingTxId = null;
+    let sheetType = "expense";
+    let sheetModeIdx = 0;
+    let sheetCatId = "Food";
+    let activeTxId = null;
+
+    // Add Custom Category Modal State
+    let newCatType = "expense";
+    let newCatEmoji = EMOJI_CHOICES[0];
+    let newCatColor = COLOR_CHOICES[0];
+
+    const $ = (id) => document.getElementById(id);
+
+    /* =====================================================================
+       3. SAMPLE INDIAN TRANSACTIONS (2025–2026)
+       ===================================================================== */
+    function buildSampleTransactions() {
+      const sample = [
+        // December 2026
+        { type: "income",  amount: 85000, category: "Salary",        note: "Monthly Salary",          mode: "Bank", date: "2026-12-01" },
+        { type: "expense", amount: 18500, category: "Rent",          note: "Flat Rent",               mode: "Bank", date: "2026-12-02" },
+        { type: "expense", amount: 2450,  category: "Groceries",     note: "Blinkit Weekly Groceries",mode: "UPI",  date: "2026-12-03" },
+        { type: "expense", amount: 680,   category: "Food",          note: "Zomato Dinner",           mode: "UPI",  date: "2026-12-04" },
+        { type: "expense", amount: 1200,  category: "Transport",     note: "Metro Card & Uber",       mode: "UPI",  date: "2026-12-05" },
+        { type: "expense", amount: 1890,  category: "Bills",         note: "Electricity & Wi-Fi",     mode: "UPI",  date: "2026-12-07" },
+        { type: "income",  amount: 12000, category: "Freelance",     note: "UI Design Project",       mode: "Bank", date: "2026-12-09" },
+        { type: "expense", amount: 3499,  category: "Shopping",      note: "Myntra Winter Jacket",    mode: "Card", date: "2026-12-10" },
+        { type: "expense", amount: 920,   category: "Health",        note: "Apollo Pharmacy",         mode: "UPI",  date: "2026-12-12" },
+        { type: "expense", amount: 1450,  category: "Entertainment", note: "PVR Movie & Snacks",      mode: "Card", date: "2026-12-14" },
+        { type: "expense", amount: 1780,  category: "Groceries",     note: "BigBasket Fresh Produce", mode: "UPI",  date: "2026-12-16" },
+        { type: "expense", amount: 540,   category: "Food",          note: "Chai Point & Lunch",      mode: "UPI",  date: "2026-12-18" },
+        { type: "expense", amount: 850,   category: "Transport",     note: "Auto & Fuel",             mode: "Cash", date: "2026-12-20" },
+        { type: "expense", amount: 1120,  category: "Food",          note: "Swiggy Weekend Treat",    mode: "UPI",  date: "2026-12-22" },
+        // November 2026
+        { type: "income",  amount: 85000, category: "Salary",        note: "Monthly Salary",          mode: "Bank", date: "2026-11-01" },
+        { type: "expense", amount: 18500, category: "Rent",          note: "Flat Rent",               mode: "Bank", date: "2026-11-02" },
+        { type: "expense", amount: 4200,  category: "Groceries",     note: "Monthly Supermarket",     mode: "UPI",  date: "2026-11-06" },
+        { type: "expense", amount: 5600,  category: "Shopping",      note: "Diwali Gifts",            mode: "Card", date: "2026-11-11" },
+        { type: "expense", amount: 2300,  category: "Bills",         note: "Electricity & Mobile",    mode: "UPI",  date: "2026-11-15" },
+        { type: "expense", amount: 3100,  category: "Food",          note: "Dining Out",              mode: "Card", date: "2026-11-21" },
+        // October 2026
+        { type: "income",  amount: 82000, category: "Salary",        note: "Monthly Salary",          mode: "Bank", date: "2026-10-01" },
+        { type: "expense", amount: 18500, category: "Rent",          note: "Flat Rent",               mode: "Bank", date: "2026-10-03" },
+        { type: "expense", amount: 6400,  category: "Shopping",      note: "Festive Sale",            mode: "Card", date: "2026-10-14" },
+        { type: "expense", amount: 3900,  category: "Food",          note: "Restaurants & Coffee",    mode: "UPI",  date: "2026-10-20" },
+        // 2025 Summary Entries (for Yearly History)
+        { type: "income",  amount: 78000, category: "Salary",        note: "Salary Dec 2025",         mode: "Bank", date: "2025-12-01" },
+        { type: "expense", amount: 31500, category: "Rent",          note: "Rent & Bills Dec 2025",   mode: "Bank", date: "2025-12-05" },
+        { type: "income",  amount: 78000, category: "Salary",        note: "Salary Nov 2025",         mode: "Bank", date: "2025-11-01" },
+        { type: "expense", amount: 29400, category: "Shopping",      note: "Festive Spend Nov 2025",  mode: "Card", date: "2025-11-12" }
+      ];
+      return sample.map((item, idx) => ({
+        ...item,
+        id: `sample-${idx + 1}`,
+        createdAt: `${item.date}T10:00:00.000Z`
+      }));
+    }
+
+    /* =====================================================================
+       4. PERSISTENT STORAGE (INDEXEDDB + LOCALSTORAGE FALLBACK)
+       ===================================================================== */
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("IndexedDB unavailable"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains("app")) {
+            idb.createObjectStore("app");
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadState() {
+      let saved = null;
+      try {
+        db = await openDB();
+        saved = await new Promise((resolve, reject) => {
+          const tx = db.transaction("app", "readonly");
+          const req = tx.objectStore("app").get("state");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        // Fallback to localStorage if IndexedDB is blocked
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch {}
+      }
+
+      if (saved && Array.isArray(saved.transactions)) {
+        state = {
+          transactions: saved.transactions,
+          categories: Array.isArray(saved.categories) && saved.categories.length
+            ? saved.categories
+            : [...DEFAULT_CATEGORIES],
+          unsavedChanges: Boolean(saved.unsavedChanges),
+          lastSavedAt: saved.lastSavedAt || null
+        };
+      } else {
+        state.transactions = buildSampleTransactions();
+        state.categories = [...DEFAULT_CATEGORIES];
+        state.unsavedChanges = false;
+        state.lastSavedAt = null;
+        await persistState();
+      }
+    }
+
+    async function persistState() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
+      } catch {}
+      if (!db) return;
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("app", "readwrite");
+          tx.objectStore("app").put(state, "state");
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
+    }
+
+    /* =====================================================================
+       5. FULL-SCREEN CIRCULAR ZOOM-OUT -> TOP-LEFT ICON LAUNCH ANIMATION
+       ===================================================================== */
+    function runLaunchAnimation() {
+      const splash = $("launchSplash");
+      const bg = $("launchSplashBg");
+      const logo = $("launchLogoWrap");
+      const target = $("homeBrandBtn");
+
+      if (!splash || !bg || !logo || !target) {
+        document.body.classList.remove("is-launching");
+        if (splash) splash.remove();
+        return;
+      }
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        document.body.classList.remove("is-launching");
+        splash.classList.add("done");
+        setTimeout(() => splash.remove(), 240);
+        return;
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cx = vw / 2;
+      const cy = vh / 2;
+      const maxR = Math.ceil(Math.hypot(cx, cy)) + 24;
+
+      // Initial full-screen circular clip covering entire viewport
+      bg.style.clipPath = `circle(${maxR}px at ${cx}px ${cy}px)`;
+      bg.style.webkitClipPath = `circle(${maxR}px at ${cx}px ${cy}px)`;
+
+      // Single fluid motion: zoom out circularly WHILE gliding directly into the top-left icon
+      setTimeout(() => {
+        const rect = target.getBoundingClientRect();
+        const tx = rect.left + rect.width / 2;
+        const ty = rect.top + rect.height / 2;
+        const targetR = rect.width / 2;
+        const dx = tx - cx;
+        const dy = ty - cy;
+        const scale = rect.width / 112;
+
+        // Lock starting transform cleanly after the pop-in animation completes
+        splash.classList.add("stage-circle");
+        logo.style.transform = "translate3d(0, 0, 0) scale(1)";
+        void bg.offsetWidth; // Force reflow so both transitions begin on the exact same frame
+
+        const motion = "0.78s cubic-bezier(0.28, 0.84, 0.22, 1)";
+        bg.style.transition = `clip-path ${motion}, -webkit-clip-path ${motion}`;
+        bg.style.clipPath = `circle(${targetR}px at ${tx}px ${ty}px)`;
+        bg.style.webkitClipPath = `circle(${targetR}px at ${tx}px ${ty}px)`;
+
+        logo.style.transition = `transform ${motion}`;
+        logo.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+
+        // Seamless cross-fade handoff into the top-left brand icon
+        setTimeout(() => {
+          document.body.classList.remove("is-launching");
+          splash.classList.add("done");
+          setTimeout(() => splash.remove(), 240);
+        }, 740);
+      }, 380);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+      installIosPngTouchIcon();
+      await loadState();
+      bindEvents();
+      renderAll();
+      runLaunchAnimation();
+    });
+
+    /* Generate a crisp high-DPI PNG of the geometric triangle-grid logo for iOS Safari's apple-touch-icon */
+    function renderBrandIconCanvas(size = 512) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      // Apple-style blue gradient background
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#1D4ED8");
+      grad.addColorStop(0.55, "#2563EB");
+      grad.addColorStop(1, "#60A5FA");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Subtle top-right light glow
+      const glow = ctx.createRadialGradient(size * 0.82, size * 0.14, size * 0.04, size * 0.82, size * 0.14, size * 0.58);
+      glow.addColorStop(0, "rgba(255,255,255,0.22)");
+      glow.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw 3 columns x 4 rows geometric triangle emblem
+      const s = size / 180;
+      const drawTri = (x1, y1, x2, y2, x3, y3) => {
+        ctx.beginPath();
+        ctx.moveTo(x1 * s, y1 * s);
+        ctx.lineTo(x2 * s, y2 * s);
+        ctx.lineTo(x3 * s, y3 * s);
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      ctx.fillStyle = "#FFFFFF";
+      for (let r = 0; r < 4; r++) {
+        const yTop = 38 + r * 26;
+        const yBot = yTop + 26;
+        // Left column (upward triangles)
+        drawTri(50, yTop, 30, yBot, 70, yBot);
+        // Center column (downward triangles)
+        drawTri(70, yTop, 110, yTop, 90, yBot);
+        // Right column (upward triangles)
+        drawTri(130, yTop, 110, yBot, 150, yBot);
+      }
+
+      return canvas;
+    }
+
+    function installIosPngTouchIcon() {
+      try {
+        const pngUrl = renderBrandIconCanvas(180).toDataURL("image/png");
+        const touchLink = $("appleTouchIcon");
+        if (touchLink) touchLink.href = pngUrl;
+      } catch (e) {
+        console.warn("Could not generate PNG touch icon", e);
+      }
+    }
+
+    function downloadAppIconPng() {
+      const canvas = renderBrandIconCanvas(512);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        downloadBlob(blob, "rupeeflow-app-icon.png");
+        showToast("Downloaded 512×512 PNG icon");
+      }, "image/png");
+    }
+
+    function bindEvents() {
+      // Bottom Nav Tabs
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Home Brand Mark -> jump to Manage Icon & Settings
+      $("homeBrandBtn").addEventListener("click", () => switchTab("manage"));
+      $("downloadIconBtn").addEventListener("click", downloadAppIconPng);
+
+      // Home Month Switcher
+      $("homePrevMonth").addEventListener("click", () => shiftViewMonth(-1));
+      $("homeNextMonth").addEventListener("click", () => shiftViewMonth(1));
+      $("repPrevMonth").addEventListener("click", () => shiftViewMonth(-1));
+      $("repNextMonth").addEventListener("click", () => shiftViewMonth(1));
+
+      // Hero Sync Pill -> quick jump to Manage
+      $("heroSyncPill").addEventListener("click", () => {
+        if (state.unsavedChanges) {
+          exportJSONBackup();
+        } else {
+          switchTab("manage");
+        }
+      });
+
+      document.querySelectorAll("[data-sync-pill]").forEach((p) => {
+        p.addEventListener("click", () => {
+          if (state.unsavedChanges) exportJSONBackup();
+          else switchTab("manage");
+        });
+      });
+
+      // Home Recent -> See All
+      $("seeAllTxBtn").addEventListener("click", () => switchTab("history"));
+
+      // Daily Spend Graph Period Pills & Range Nav
+      document.querySelectorAll("#graphPeriodPills .period-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("#graphPeriodPills .period-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          graphPeriod = pill.dataset.period;
+          renderSplineGraph();
+        });
+      });
+      $("graphPrevBtn").addEventListener("click", () => shiftGraphAnchor(-1));
+      $("graphNextBtn").addEventListener("click", () => shiftGraphAnchor(1));
+
+      // Report Toggles
+      $("repTypeExpense").addEventListener("click", () => {
+        reportType = "expense";
+        selectedDonutCat = null;
+        $("repTypeExpense").classList.add("active");
+        $("repTypeIncome").classList.remove("active");
+        renderReport();
+      });
+      $("repTypeIncome").addEventListener("click", () => {
+        reportType = "income";
+        selectedDonutCat = null;
+        $("repTypeIncome").classList.add("active");
+        $("repTypeExpense").classList.remove("active");
+        renderReport();
+      });
+
+      $("histModeMonthly").addEventListener("click", () => {
+        reportHistoryMode = "monthly";
+        $("histModeMonthly").classList.add("active");
+        $("histModeYearly").classList.remove("active");
+        $("histYearNav").style.display = "flex";
+        renderHistoryBars();
+      });
+      $("histModeYearly").addEventListener("click", () => {
+        reportHistoryMode = "yearly";
+        $("histModeYearly").classList.add("active");
+        $("histModeMonthly").classList.remove("active");
+        $("histYearNav").style.display = "none";
+        renderHistoryBars();
+      });
+      $("repPrevYear").addEventListener("click", () => { reportYear--; renderHistoryBars(); });
+      $("repNextYear").addEventListener("click", () => { reportYear++; renderHistoryBars(); });
+
+      // History Filters
+      $("historySearch").addEventListener("input", (e) => {
+        histSearchQuery = e.target.value.trim().toLowerCase();
+        renderHistory();
+      });
+      $("histPeriodSelect").addEventListener("change", (e) => {
+        histPeriodFilter = e.target.value;
+        renderHistory();
+      });
+      document.querySelectorAll("#historyTypeChips .filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#historyTypeChips .filter-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          histTypeFilter = chip.dataset.type;
+          renderHistory();
+        });
+      });
+
+      // Add Transaction Sheet
+      $("openAddSheetBtn").addEventListener("click", () => openAddSheet(null));
+      $("closeAddSheetBtn").addEventListener("click", closeAddSheet);
+      $("addSheetBackdrop").addEventListener("click", (e) => {
+        if (e.target === $("addSheetBackdrop")) closeAddSheet();
+      });
+
+      $("sheetTypeToggle").addEventListener("click", () => {
+        sheetType = sheetType === "expense" ? "income" : "expense";
+        updateSheetTypeUI();
+        const cats = state.categories.filter((c) => c.type === sheetType);
+        sheetCatId = cats[0] ? cats[0].id : "Food";
+        renderSheetCarousel();
+      });
+
+      $("sheetModeBtn").addEventListener("click", () => {
+        sheetModeIdx = (sheetModeIdx + 1) % PAYMENT_MODES.length;
+        $("sheetModeBtn").textContent = PAYMENT_MODES[sheetModeIdx].label;
+      });
+
+      $("sheetDateInput").addEventListener("change", updateSheetDateLabel);
+
+      $("sheetAmountInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          $("sheetNoteInput").focus();
+        }
+      });
+
+      $("saveTxBtn").addEventListener("click", saveTransaction);
+
+      // Add Category Modal
+      $("openAddCatBtn").addEventListener("click", () => openAddCatModal("expense"));
+      $("closeAddCatBtn").addEventListener("click", () => $("addCatBackdrop").classList.remove("open"));
+      $("newCatExpBtn").addEventListener("click", () => {
+        newCatType = "expense";
+        $("newCatExpBtn").classList.add("active");
+        $("newCatIncBtn").classList.remove("active");
+      });
+      $("newCatIncBtn").addEventListener("click", () => {
+        newCatType = "income";
+        $("newCatIncBtn").classList.add("active");
+        $("newCatExpBtn").classList.remove("active");
+      });
+      $("saveNewCatBtn").addEventListener("click", saveNewCategory);
+
+      // Transaction Action Sheet
+      $("closeTxActionBtn").addEventListener("click", () => $("txActionBackdrop").classList.remove("open"));
+      $("editTxActionBtn").addEventListener("click", () => {
+        $("txActionBackdrop").classList.remove("open");
+        const tx = state.transactions.find((t) => t.id === activeTxId);
+        if (tx) openAddSheet(tx);
+      });
+      $("deleteTxActionBtn").addEventListener("click", async () => {
+        $("txActionBackdrop").classList.remove("open");
+        state.transactions = state.transactions.filter((t) => t.id !== activeTxId);
+        state.unsavedChanges = true;
+        await persistState();
+        renderAll();
+        showToast("Transaction deleted");
+      });
+
+      // Manage Tab Backup & Data
+      $("saveJsonBtn").addEventListener("click", exportJSONBackup);
+      $("loadJsonBtn").addEventListener("click", () => $("jsonFileInput").click());
+      $("jsonFileInput").addEventListener("change", handleJsonFileUpload);
+      $("exportCsvBtn").addEventListener("click", exportCSV);
+
+      $("loadSampleBtn").addEventListener("click", () => {
+        openConfirm(
+          "Reload Sample Data?",
+          "This will replace your current entries with realistic Indian sample transactions for 2025–2026.",
+          [
+            {
+              label: "Reload Sample Data",
+              cls: "btn-primary",
+              onClick: async () => {
+                state.transactions = buildSampleTransactions();
+                state.categories = [...DEFAULT_CATEGORIES];
+                state.unsavedChanges = true;
+                await persistState();
+                renderAll();
+                showToast("Sample Indian data loaded");
+              }
+            }
+          ]
+        );
+      });
+
+      $("clearAllDataBtn").addEventListener("click", () => {
+        openConfirm(
+          "Clear All Data?",
+          "This permanently removes all transactions from the app. Make sure you have saved a JSON backup first.",
+          [
+            {
+              label: "Yes, Clear Everything",
+              cls: "btn-danger-soft",
+              onClick: async () => {
+                state.transactions = [];
+                state.unsavedChanges = true;
+                await persistState();
+                renderAll();
+                showToast("All transactions cleared");
+              }
+            }
+          ]
+        );
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-view").forEach((v) => v.classList.remove("active"));
+      $(`tab-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (tab === "report") renderReport();
+      if (tab === "history") renderHistory();
+      if (tab === "manage") renderManage();
+    }
+
+    function shiftViewMonth(delta) {
+      viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + delta, 1);
+      graphAnchor = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), 15);
+      renderAll();
+    }
+
+    function shiftGraphAnchor(delta) {
+      if (graphPeriod === "week") {
+        graphAnchor = new Date(graphAnchor.getTime() + delta * 7 * 86400000);
+      } else if (graphPeriod === "month") {
+        graphAnchor = new Date(graphAnchor.getFullYear(), graphAnchor.getMonth() + delta, 15);
+      } else if (graphPeriod === "year") {
+        graphAnchor = new Date(graphAnchor.getFullYear() + delta, 6, 1);
+      }
+      renderSplineGraph();
+    }
+
+    /* =====================================================================
+       6. RENDER MASTER
+       ===================================================================== */
+    function renderAll() {
+      renderSyncBadges();
+      renderHome();
+      if (activeTab === "report") renderReport();
+      if (activeTab === "history") renderHistory();
+      if (activeTab === "manage") renderManage();
+    }
+
+    function renderSyncBadges() {
+      const pill = $("heroSyncPill");
+      const text = $("heroSyncText");
+      const badge = $("manageSyncBadge");
+      const meta = $("manageSyncMeta");
+
+      if (state.unsavedChanges) {
+        pill.classList.add("needs-backup");
+        text.textContent = "Backup Needed";
+        badge.textContent = "● Unsaved Changes";
+        badge.style.background = "var(--warning-soft)";
+        badge.style.color = "#B45309";
+        document.querySelectorAll("[data-sync-pill]").forEach((p) => p.classList.add("needs-backup"));
+        if ($("manageHeaderSyncText")) $("manageHeaderSyncText").textContent = "Backup Needed";
+      } else {
+        pill.classList.remove("needs-backup");
+        text.textContent = "Synced";
+        badge.textContent = "● Synced";
+        badge.style.background = "var(--income-soft)";
+        badge.style.color = "#059669";
+        document.querySelectorAll("[data-sync-pill]").forEach((p) => p.classList.remove("needs-backup"));
+        if ($("manageHeaderSyncText")) $("manageHeaderSyncText").textContent = "Synced";
+      }
+
+      if (state.lastSavedAt) {
+        const dt = new Date(state.lastSavedAt).toLocaleString("en-IN", {
+          day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+        });
+        meta.innerHTML = `Last backed up to Files: <strong>${dt}</strong> (${state.transactions.length} entries). Tap Save to File to update your permanent copy.`;
+      } else {
+        meta.innerHTML = `Not backed up to Files yet. Tap <strong>Save to File (.json)</strong> to store a permanent copy in your iPhone Files app.`;
+      }
+    }
+
+    /* =====================================================================
+       7. HOME TAB RENDERING + INTERACTIVE SPLINE GRAPH
+       ===================================================================== */
+    function renderHome() {
+      const mKey = getMonthKey(viewMonth);
+      const prevDate = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1);
+      const prevKey = getMonthKey(prevDate);
+
+      const label = viewMonth.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+      $("homeMonthLabel").textContent = label;
+      $("repMonthLabel").textContent = viewMonth.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+
+      const curTx = state.transactions.filter((t) => t.date.startsWith(mKey));
+      const prevTx = state.transactions.filter((t) => t.date.startsWith(prevKey));
+
+      const inc = sumType(curTx, "income");
+      const exp = sumType(curTx, "expense");
+      const bal = inc - exp;
+
+      const prevExp = sumType(prevTx, "expense");
+
+      animateCounter($("heroBalance"), bal);
+      $("heroIncome").textContent = formatINR(inc, true);
+      $("heroExpense").textContent = formatINR(exp, true);
+
+      if (prevExp > 0) {
+        const diffPct = Math.round(((exp - prevExp) / prevExp) * 100);
+        const arrow = diffPct <= 0 ? "↓" : "↑";
+        $("heroCompare").textContent = `${arrow} ${Math.abs(diffPct)}% spend vs last month`;
+      } else {
+        $("heroCompare").textContent = `${curTx.length} transactions this month`;
+      }
+
+      renderSplineGraph();
+
+      // Recent 5 transactions
+      const recent = [...state.transactions]
+        .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || "").localeCompare(a.createdAt || ""))
+        .slice(0, 5);
+
+      const listEl = $("homeRecentList");
+      if (!recent.length) {
+        listEl.innerHTML = `<div class="empty-state">No transactions yet. Tap <strong>+</strong> below to add your first expense!</div>`;
+      } else {
+        listEl.innerHTML = "";
+        recent.forEach((tx) => listEl.appendChild(createTxRow(tx)));
+      }
+    }
+
+    function renderSplineGraph() {
+      const points = buildGraphSeries(graphPeriod, graphAnchor);
+      const total = points.reduce((s, p) => s + p.val, 0);
+
+      $("graphRangeLabel").textContent = points.rangeLabel || "";
+      $("graphRangeTotal").textContent = `-${formatINR(total, true)}`;
+
+      const svg = $("splineSvg");
+      const tip = $("splineTooltip");
+      const W = 360, H = 190, padL = 12, padR = 12, padT = 36, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(...points.map((p) => p.val), 100);
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
+        const y = padT + plotH - (p.val / maxVal) * plotH;
+        return { ...p, x, y };
+      });
+
+      // Build smooth cubic bezier path
+      let d = `M ${coords[0].x} ${coords[0].y}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const p0 = coords[i];
+        const p1 = coords[i + 1];
+        const cx = (p0.x + p1.x) / 2;
+        d += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+      }
+      const areaD = `${d} L ${coords[coords.length - 1].x} ${padT + plotH} L ${coords[0].x} ${padT + plotH} Z`;
+
+      // Pick ~5 evenly spaced X-axis labels
+      const step = Math.max(1, Math.floor((coords.length - 1) / 4));
+      let xLabels = "";
+      coords.forEach((c, idx) => {
+        if (idx % step === 0 || idx === coords.length - 1) {
+          xLabels += `<text x="${c.x}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9CA3AF">${c.shortLabel}</text>`;
+        }
+      });
+
+      // Subtle horizontal gridlines
+      const gridLines = [0.25, 0.6, 1].map((f) => {
+        const gy = padT + plotH - f * plotH;
+        return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="rgba(17,24,39,0.05)" stroke-dasharray="3 3" />`;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="splineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <path class="spline-area" d="${areaD}" fill="url(#splineGrad)" />
+        <path class="spline-path" d="${d}" />
+        <line id="splineGuide" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4" opacity="0" />
+        <circle id="splineGlow" cx="0" cy="0" r="10" fill="rgba(37,99,235,0.22)" opacity="0" />
+        <circle id="splineDot" cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" opacity="0" />
+        ${xLabels}
+      `;
+
+      // Highlight highest spend point by default
+      let activeIdx = 0;
+      coords.forEach((c, i) => { if (c.val >= coords[activeIdx].val) activeIdx = i; });
+
+      const showPoint = (idx) => {
+        const pt = coords[idx];
+        if (!pt) return;
+        const guide = svg.querySelector("#splineGuide");
+        const glow = svg.querySelector("#splineGlow");
+        const dot = svg.querySelector("#splineDot");
+        guide.setAttribute("x1", pt.x);
+        guide.setAttribute("x2", pt.x);
+        guide.setAttribute("opacity", "1");
+        glow.setAttribute("cx", pt.x);
+        glow.setAttribute("cy", pt.y);
+        glow.setAttribute("opacity", "1");
+        dot.setAttribute("cx", pt.x);
+        dot.setAttribute("cy", pt.y);
+        dot.setAttribute("opacity", "1");
+
+        $("splineTipDate").textContent = pt.fullLabel;
+        $("splineTipVal").textContent = formatINR(pt.val);
+        tip.style.opacity = "1";
+        const pctLeft = Math.min(82, Math.max(18, (pt.x / W) * 100));
+        tip.style.left = `${pctLeft}%`;
+      };
+
+      showPoint(activeIdx);
+
+      // Interactive pointer/touch scrub
+      const handlePointer = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        let nearest = 0;
+        let bestDist = Infinity;
+        coords.forEach((c, i) => {
+          const dist = Math.abs(c.x - relX);
+          if (dist < bestDist) { bestDist = dist; nearest = i; }
+        });
+        showPoint(nearest);
+      };
+
+      svg.onpointerdown = (e) => handlePointer(e.clientX);
+      svg.onpointermove = (e) => { if (e.buttons > 0 || e.pointerType === "mouse") handlePointer(e.clientX); };
+    }
+
+    function buildGraphSeries(period, anchor) {
+      const expenses = state.transactions.filter((t) => t.type === "expense");
+      const pts = [];
+
+      if (period === "week") {
+        const end = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate());
+        const start = new Date(end.getTime() - 6 * 86400000);
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start.getTime() + i * 86400000);
+          const iso = toISO(d);
+          const val = expenses.filter((t) => t.date === iso).reduce((s, t) => s + t.amount, 0);
+          pts.push({
+            shortLabel: d.toLocaleDateString("en-IN", { weekday: "short" }),
+            fullLabel: d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+            val
+          });
+        }
+        pts.rangeLabel = `${start.toLocaleDateString("en-IN", { day: "numeric", month: "short" })} – ${end.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`;
+      } else if (period === "month") {
+        const y = anchor.getFullYear(), m = anchor.getMonth();
+        const days = new Date(y, m + 1, 0).getDate();
+        for (let day = 1; day <= days; day++) {
+          const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const val = expenses.filter((t) => t.date === iso).reduce((s, t) => s + t.amount, 0);
+          pts.push({
+            shortLabel: `${day}`,
+            fullLabel: new Date(y, m, day).toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+            val
+          });
+        }
+        pts.rangeLabel = new Date(y, m, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+      } else if (period === "year") {
+        const y = anchor.getFullYear();
+        for (let m = 0; m < 12; m++) {
+          const key = `${y}-${String(m + 1).padStart(2, "0")}`;
+          const val = expenses.filter((t) => t.date.startsWith(key)).reduce((s, t) => s + t.amount, 0);
+          const d = new Date(y, m, 1);
+          pts.push({
+            shortLabel: d.toLocaleDateString("en-IN", { month: "short" }),
+            fullLabel: d.toLocaleDateString("en-IN", { month: "long", year: "numeric" }),
+            val
+          });
+        }
+        pts.rangeLabel = `Year ${y}`;
+      } else {
+        // All-time grouped by year
+        const years = [...new Set(expenses.map((t) => t.date.slice(0, 4)))].sort();
+        if (!years.length) years.push(String(new Date().getFullYear()));
+        years.forEach((yr) => {
+          const val = expenses.filter((t) => t.date.startsWith(yr)).reduce((s, t) => s + t.amount, 0);
+          pts.push({ shortLabel: yr, fullLabel: `Year ${yr}`, val });
+        });
+        pts.rangeLabel = "All Time";
+      }
+      return pts;
+    }
+
+    /* =====================================================================
+       8. REPORT TAB (ROUNDED-SEGMENT DONUT + CURSOR TOOLTIP + HISTORY BARS)
+       ===================================================================== */
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function describeArc(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArc = endAngle - startAngle <= 180 ? "0" : "1";
+      return `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y}`;
+    }
+
+    function positionCursorTooltip(clientX, clientY) {
+      const tip = $("donutCursorTooltip");
+      const pad = 80;
+      const x = Math.min(window.innerWidth - pad, Math.max(pad, clientX));
+      const y = Math.max(68, clientY - 14);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${y}px`;
+    }
+
+    function showDonutTooltip(cat, val, pct, clientX, clientY) {
+      const tip = $("donutCursorTooltip");
+      $("dctDot").style.background = cat.color;
+      $("dctName").textContent = `${cat.icon} ${cat.name}`;
+      $("dctAmount").textContent = formatINR(val, true);
+      $("dctPct").textContent = `${pct}%`;
+      if (typeof clientX === "number" && typeof clientY === "number") {
+        positionCursorTooltip(clientX, clientY);
+      }
+      tip.classList.add("visible");
+    }
+
+    function hideDonutTooltip() {
+      $("donutCursorTooltip").classList.remove("visible");
+    }
+
+    function renderReport() {
+      const mKey = getMonthKey(viewMonth);
+      const prevDate = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1);
+      const prevKey = getMonthKey(prevDate);
+
+      const items = state.transactions.filter((t) => t.date.startsWith(mKey) && t.type === reportType);
+      const prevItems = state.transactions.filter((t) => t.date.startsWith(prevKey) && t.type === reportType);
+      const total = items.reduce((s, t) => s + t.amount, 0);
+
+      $("donutTitle").textContent = reportType === "expense" ? "Spend by Category" : "Income by Category";
+      $("donutCenterLabel").textContent = reportType === "expense" ? "Total Spend" : "Total Income";
+      $("donutCenterVal").textContent = formatINR(total, true);
+      $("donutCallout").style.display = "none";
+      hideDonutTooltip();
+
+      // Group current & previous month by category
+      const map = {};
+      items.forEach((t) => {
+        if (!map[t.category]) map[t.category] = { sum: 0, count: 0 };
+        map[t.category].sum += t.amount;
+        map[t.category].count += 1;
+      });
+      const prevMap = {};
+      prevItems.forEach((t) => {
+        prevMap[t.category] = (prevMap[t.category] || 0) + t.amount;
+      });
+
+      const sorted = Object.entries(map).sort((a, b) => b[1].sum - a[1].sum);
+      const svg = $("donutSvg");
+      const badgesLayer = $("donutBadgesLayer");
+      const cx = 134, cy = 134, r = 92;
+
+      if (!sorted.length || total <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="26" />`;
+        badgesLayer.innerHTML = "";
+        $("catBreakdownList").innerHTML = `<div class="empty-state">No ${reportType}s recorded for this month.</div>`;
+      } else {
+        const gapDeg = sorted.length > 1 ? 20 : 0;
+        let currentAngle = 8;
+        let pathsHTML = "";
+        let badgesHTML = "";
+        const placedBadges = [];
+
+        sorted.forEach(([catId, data], idx) => {
+          const cat = getCategory(catId, reportType);
+          const frac = data.sum / total;
+          const pct = Math.round(frac * 100);
+          const sweep = Math.max(4, frac * 360 - gapDeg);
+          const startA = currentAngle;
+          const endA = sorted.length === 1 ? startA + 359.5 : startA + sweep;
+          const midA = (startA + endA) / 2;
+
+          const d = describeArc(cx, cy, r, startA, endA);
+          pathsHTML += `<path class="donut-slice ${selectedDonutCat === catId ? "highlighted" : ""}" data-cat="${catId}" d="${d}" stroke="${cat.color}" />`;
+
+          // Floating white pill badges around outer perimeter for top 4 segments (>= 6%)
+          if (idx < 4 && pct >= 6) {
+            const pos = polarToCartesian(cx, cy, r + 24, midA);
+            const tooClose = placedBadges.some((b) => Math.hypot(b.x - pos.x, b.y - pos.y) < 42);
+            if (!tooClose) {
+              placedBadges.push(pos);
+              const prevVal = prevMap[catId] || 0;
+              const isDown = prevVal > 0 && data.sum < prevVal;
+              const arrow = isDown ? "↓" : "↑";
+              const leftPct = (pos.x / 268) * 100;
+              const topPct = (pos.y / 268) * 100;
+              badgesHTML += `
+                <div class="donut-badge ${isDown ? "down" : "up"}" data-badge-cat="${catId}" style="left:${leftPct}%;top:${topPct}%;">
+                  <span>${arrow}</span><span>${pct}%</span>
+                </div>
+              `;
+            }
+          }
+
+          currentAngle += frac * 360;
+        });
+
+        svg.innerHTML = pathsHTML;
+        badgesLayer.innerHTML = badgesHTML;
+
+        const activateCategory = (cId, clientX, clientY) => {
+          selectedDonutCat = cId;
+          highlightDonut(cId, map, total);
+          if (cId && map[cId]) {
+            const cat = getCategory(cId, reportType);
+            const pct = Math.round((map[cId].sum / total) * 100);
+            showDonutTooltip(cat, map[cId].sum, pct, clientX, clientY);
+          } else {
+            hideDonutTooltip();
+          }
+        };
+
+        svg.querySelectorAll(".donut-slice").forEach((slice) => {
+          const cId = slice.dataset.cat;
+          slice.addEventListener("pointerenter", (e) => activateCategory(cId, e.clientX, e.clientY));
+          slice.addEventListener("pointermove", (e) => {
+            if (selectedDonutCat !== cId) activateCategory(cId, e.clientX, e.clientY);
+            else positionCursorTooltip(e.clientX, e.clientY);
+          });
+          slice.addEventListener("pointerdown", (e) => activateCategory(cId, e.clientX, e.clientY));
+        });
+
+        $("donutContainer").onmouseleave = () => {
+          selectedDonutCat = null;
+          highlightDonut(null, map, total);
+          hideDonutTooltip();
+        };
+
+        $("catBreakdownList").innerHTML = sorted.map(([catId, data]) => {
+          const cat = getCategory(catId, reportType);
+          const pct = Math.round((data.sum / total) * 100);
+          return `
+            <div class="cat-break-item" data-cat="${catId}">
+              <div class="cat-break-top">
+                <div class="cat-break-left">
+                  <div class="cat-tile" style="background:${hexAlpha(cat.color, 0.14)};">${cat.icon}</div>
+                  <div>
+                    <div class="cat-break-name">${escapeHTML(cat.name)}</div>
+                    <div class="cat-break-sub">${data.count} ${data.count === 1 ? "transaction" : "transactions"}</div>
+                  </div>
+                </div>
+                <div class="cat-break-right">
+                  <div class="cat-break-val">${formatINR(data.sum, true)}</div>
+                  <div class="cat-break-pct">${pct}% of total</div>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;background:${cat.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        $("catBreakdownList").querySelectorAll(".cat-break-item").forEach((row) => {
+          const cId = row.dataset.cat;
+          row.addEventListener("mouseenter", () => {
+            selectedDonutCat = cId;
+            highlightDonut(cId, map, total);
+          });
+          row.addEventListener("mouseleave", () => {
+            selectedDonutCat = null;
+            highlightDonut(null, map, total);
+          });
+          row.addEventListener("click", () => {
+            selectedDonutCat = selectedDonutCat === cId ? null : cId;
+            highlightDonut(selectedDonutCat, map, total);
+          });
+        });
+      }
+
+      renderHistoryBars();
+    }
+
+    function highlightDonut(catId, map, total) {
+      const svg = $("donutSvg");
+      svg.querySelectorAll(".donut-slice").forEach((s) => {
+        s.classList.toggle("highlighted", s.dataset.cat === catId);
+        s.style.opacity = catId && s.dataset.cat !== catId ? "0.28" : "1";
+      });
+      $("donutBadgesLayer").querySelectorAll(".donut-badge").forEach((b) => {
+        b.classList.toggle("dimmed", Boolean(catId && b.dataset.badgeCat !== catId));
+      });
+
+      if (catId && map[catId]) {
+        const cat = getCategory(catId, reportType);
+        const val = map[catId].sum;
+        const pct = Math.round((val / total) * 100);
+        $("donutCenterVal").textContent = formatINR(val, true);
+        $("donutCenterLabel").textContent = `${cat.icon} ${cat.name}`;
+        $("donutCallout").textContent = `${pct}% of total`;
+        $("donutCallout").style.display = "inline-block";
+      } else {
+        $("donutCenterVal").textContent = formatINR(total, true);
+        $("donutCenterLabel").textContent = reportType === "expense" ? "Total Spend" : "Total Income";
+        $("donutCallout").style.display = "none";
+      }
+    }
+
+    function renderHistoryBars() {
+      $("repYearLabel").textContent = String(reportYear);
+      const rows = [];
+
+      if (reportHistoryMode === "monthly") {
+        for (let m = 0; m < 12; m++) {
+          const key = `${reportYear}-${String(m + 1).padStart(2, "0")}`;
+          const tx = state.transactions.filter((t) => t.date.startsWith(key));
+          rows.push({
+            key,
+            short: new Date(reportYear, m, 1).toLocaleDateString("en-IN", { month: "short" }),
+            full: new Date(reportYear, m, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" }),
+            inc: sumType(tx, "income"),
+            exp: sumType(tx, "expense"),
+            monthIdx: m
+          });
+        }
+      } else {
+        const yrs = [...new Set(state.transactions.map((t) => t.date.slice(0, 4)))].sort();
+        if (!yrs.length) yrs.push(String(new Date().getFullYear()));
+        yrs.forEach((yr) => {
+          const tx = state.transactions.filter((t) => t.date.startsWith(yr));
+          rows.push({
+            key: yr,
+            short: yr,
+            full: `Year ${yr}`,
+            inc: sumType(tx, "income"),
+            exp: sumType(tx, "expense")
+          });
+        });
+      }
+
+      const maxVal = Math.max(...rows.map((r) => Math.max(r.inc, r.exp)), 1000);
+      const W = 360, H = 175, padB = 24, padT = 22, plotH = H - padB - padT;
+      const groupW = W / rows.length;
+      const barW = Math.min(11, Math.max(5, groupW * 0.28));
+
+      const svg = $("barChartSvg");
+      svg.innerHTML = rows.map((r, i) => {
+        const cx = i * groupW + groupW / 2;
+        const incH = (r.inc / maxVal) * plotH;
+        const expH = (r.exp / maxVal) * plotH;
+        return `
+          <g class="bar-group" data-idx="${i}" style="cursor:pointer;">
+            <rect x="${cx - barW - 1.5}" y="${padT + plotH - incH}" width="${barW}" height="${incH}" rx="4" fill="#2563EB" />
+            <rect x="${cx + 1.5}" y="${padT + plotH - expH}" width="${barW}" height="${expH}" rx="4" fill="#E11D48" />
+            <text x="${cx}" y="${H - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">${r.short}</text>
+          </g>
+        `;
+      }).join("");
+
+      svg.querySelectorAll(".bar-group").forEach((g) => {
+        g.addEventListener("click", () => {
+          const r = rows[Number(g.dataset.idx)];
+          $("barTipLabel").textContent = r.full;
+          $("barTipVal").textContent = `In: ${formatINR(r.inc, true)} · Out: ${formatINR(r.exp, true)}`;
+          $("barTooltip").style.opacity = "1";
+        });
+      });
+
+      // Summary List
+      const list = $("historySummaryList");
+      const nonEmpty = rows.filter((r) => r.inc > 0 || r.exp > 0).reverse();
+      if (!nonEmpty.length) {
+        list.innerHTML = `<div class="empty-state">No records for this period.</div>`;
+      } else {
+        list.innerHTML = nonEmpty.map((r) => {
+          const net = r.inc - r.exp;
+          return `
+            <div class="period-summary-row" data-month="${r.monthIdx !== undefined ? r.monthIdx : ""}">
+              <div>
+                <div style="font-size:14px;font-weight:700;">${r.full}</div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">In: ${formatINR(r.inc, true)} · Out: ${formatINR(r.exp, true)}</div>
+              </div>
+              <div style="font-size:14px;font-weight:800;color:${net >= 0 ? "var(--income)" : "var(--expense)"};">
+                ${net >= 0 ? "+" : "-"}${formatINR(Math.abs(net), true)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.querySelectorAll(".period-summary-row").forEach((el) => {
+          el.addEventListener("click", () => {
+            if (reportHistoryMode === "monthly" && el.dataset.month !== "") {
+              viewMonth = new Date(reportYear, Number(el.dataset.month), 1);
+              histPeriodFilter = "month";
+              $("histPeriodSelect").value = "month";
+              switchTab("history");
+            }
+          });
+        });
+      }
+    }
+
+    /* =====================================================================
+       9. HISTORY TAB
+       ===================================================================== */
+    function renderHistory() {
+      // Category filter chips
+      const chipWrap = $("historyCatChips");
+      chipWrap.innerHTML = `<button class="filter-chip ${histCatFilter === "all" ? "active" : ""}" data-cat="all">All Categories</button>` +
+        state.categories.map((c) => `
+          <button class="filter-chip ${histCatFilter === c.id ? "active" : ""}" data-cat="${c.id}">
+            <span>${c.icon}</span><span>${escapeHTML(c.name)}</span>
+          </button>
+        `).join("");
+
+      chipWrap.querySelectorAll(".filter-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          histCatFilter = btn.dataset.cat;
+          renderHistory();
+        });
+      });
+
+      const mKey = getMonthKey(viewMonth);
+      const yKey = String(viewMonth.getFullYear());
+
+      const filtered = state.transactions.filter((t) => {
+        if (histPeriodFilter === "month" && !t.date.startsWith(mKey)) return false;
+        if (histPeriodFilter === "year" && !t.date.startsWith(yKey)) return false;
+        if (histTypeFilter !== "all" && t.type !== histTypeFilter) return false;
+        if (histCatFilter !== "all" && t.category !== histCatFilter) return false;
+        if (histSearchQuery) {
+          const hay = `${t.note} ${t.category} ${t.mode}`.toLowerCase();
+          if (!hay.includes(histSearchQuery)) return false;
+        }
+        return true;
+      }).sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+      const container = $("historyGroupedList");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card empty-state">No matching transactions found.</div>`;
+        return;
+      }
+
+      // Group by date
+      const groups = {};
+      filtered.forEach((t) => {
+        if (!groups[t.date]) groups[t.date] = [];
+        groups[t.date].push(t);
+      });
+
+      container.innerHTML = "";
+      Object.entries(groups).forEach(([dateStr, txs]) => {
+        const dayNet = txs.reduce((s, t) => s + (t.type === "income" ? t.amount : -t.amount), 0);
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const prettyDate = new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+          weekday: "short", day: "numeric", month: "short", year: "numeric"
+        });
+
+        const grp = document.createElement("div");
+        grp.className = "date-group";
+        grp.innerHTML = `
+          <div class="date-group-head">
+            <span>${prettyDate}</span>
+            <span style="color:${dayNet >= 0 ? "var(--income)" : "var(--expense)"};">
+              ${dayNet >= 0 ? "+" : "-"}${formatINR(Math.abs(dayNet), true)}
+            </span>
+          </div>
+        `;
+        txs.forEach((tx) => grp.appendChild(createTxRow(tx)));
+        container.appendChild(grp);
+      });
+    }
+
+    function createTxRow(tx) {
+      const cat = getCategory(tx.category, tx.type);
+      const row = document.createElement("div");
+      row.className = "tx-row";
+      const sign = tx.type === "income" ? "+" : "-";
+      row.innerHTML = `
+        <div class="tx-left">
+          <div class="cat-tile" style="background:${hexAlpha(cat.color, 0.14)};">${cat.icon}</div>
+          <div class="tx-info">
+            <div class="tx-title">${escapeHTML(tx.note || cat.name)}</div>
+            <div class="tx-sub">
+              <span>${escapeHTML(cat.name)}</span>
+              <span class="mode-badge">${escapeHTML(tx.mode || "UPI")}</span>
+            </div>
+          </div>
+        </div>
+        <div class="tx-amount ${tx.type}">${sign}${formatINR(tx.amount)}</div>
+      `;
+      row.addEventListener("click", () => openTxActionSheet(tx));
+      return row;
+    }
+
+    /* =====================================================================
+       10. ADD / EDIT TRANSACTION TACTILE iOS SHEET
+       ===================================================================== */
+    function openAddSheet(tx = null) {
+      editingTxId = tx ? tx.id : null;
+      sheetType = tx ? tx.type : "expense";
+      sheetModeIdx = tx ? Math.max(0, PAYMENT_MODES.findIndex((m) => m.id === tx.mode)) : 0;
+      const cats = state.categories.filter((c) => c.type === sheetType);
+      sheetCatId = tx ? tx.category : (cats[0] ? cats[0].id : "Food");
+
+      $("sheetAmountInput").value = tx ? String(tx.amount) : "";
+      $("sheetNoteInput").value = tx ? (tx.note || "") : "";
+      $("sheetDateInput").value = tx ? tx.date : toISO(new Date());
+      $("sheetModeBtn").textContent = PAYMENT_MODES[sheetModeIdx].label;
+      $("saveTxBtn").textContent = tx ? "Update Transaction" : "Save";
+
+      updateSheetTypeUI();
+      updateSheetDateLabel();
+      renderSheetCarousel();
+
+      $("addSheetBackdrop").classList.add("open");
+      setTimeout(() => $("sheetAmountInput").focus(), 180);
+    }
+
+    function closeAddSheet() {
+      $("sheetAmountInput").blur();
+      $("sheetNoteInput").blur();
+      $("addSheetBackdrop").classList.remove("open");
+    }
+
+    function updateSheetTypeUI() {
+      const btn = $("sheetTypeToggle");
+      btn.className = `type-pill-toggle ${sheetType}`;
+      btn.textContent = sheetType === "expense" ? "↓ Expense" : "↑ Income";
+    }
+
+    function updateSheetDateLabel() {
+      const val = $("sheetDateInput").value;
+      const today = toISO(new Date());
+      if (val === today) {
+        $("sheetDateLabel").textContent = "Today";
+      } else if (val) {
+        const [y, m, d] = val.split("-").map(Number);
+        $("sheetDateLabel").textContent = new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      }
+    }
+
+    function renderSheetCarousel() {
+      const cats = state.categories.filter((c) => c.type === sheetType);
+      const wrap = $("sheetCatCarousel");
+      wrap.innerHTML = `<button class="carousel-add-btn" id="carouselAddCatBtn" title="New Category">+</button>` +
+        cats.map((c) => {
+          const isSel = c.id === sheetCatId;
+          return `
+            <button class="carousel-item ${isSel ? "selected" : ""}" data-cat="${c.id}"
+              style="background:${hexAlpha(c.color, 0.16)};border-color:${isSel ? c.color : "transparent"};">
+              ${c.icon}
+            </button>
+          `;
+        }).join("");
+
+      const activeCat = cats.find((c) => c.id === sheetCatId) || cats[0];
+      $("sheetSelectedCatName").textContent = activeCat ? activeCat.name : "Select category";
+
+      $("carouselAddCatBtn").addEventListener("click", () => openAddCatModal(sheetType));
+      wrap.querySelectorAll(".carousel-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sheetCatId = btn.dataset.cat;
+          renderSheetCarousel();
+        });
+      });
+    }
+
+    async function saveTransaction() {
+      const amount = parseFloat($("sheetAmountInput").value);
+      if (!amount || amount <= 0) {
+        showToast("Enter an amount greater than ₹0");
+        return;
+      }
+      const date = $("sheetDateInput").value || toISO(new Date());
+      const cat = getCategory(sheetCatId, sheetType);
+      const note = $("sheetNoteInput").value.trim() || cat.name;
+      const mode = PAYMENT_MODES[sheetModeIdx].id;
+
+      if (editingTxId) {
+        state.transactions = state.transactions.map((t) =>
+          t.id === editingTxId ? { ...t, type: sheetType, amount, category: sheetCatId, note, mode, date } : t
+        );
+        showToast("Transaction updated");
+      } else {
+        state.transactions.unshift({
+          id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          type: sheetType,
+          amount,
+          category: sheetCatId,
+          note,
+          mode,
+          date,
+          createdAt: new Date().toISOString()
+        });
+        showToast("Saved! Tap Backup Needed to update file");
+      }
+
+      const [y, m] = date.split("-").map(Number);
+      viewMonth = new Date(y, m - 1, 1);
+      graphAnchor = new Date(y, m - 1, 15);
+      state.unsavedChanges = true;
+      await persistState();
+      closeAddSheet();
+      renderAll();
+    }
+
+    /* =====================================================================
+       11. MANAGE TAB, CUSTOM CATEGORIES & LOCAL FILE BACKUP
+       ===================================================================== */
+    function renderManage() {
+      renderSyncBadges();
+      const grid = $("manageCatGrid");
+      grid.innerHTML = state.categories.map((c) => `
+        <div class="cat-manage-item">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span style="font-size:20px;">${c.icon}</span>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(c.name)}</div>
+              <div style="font-size:10.5px;color:var(--text-secondary);text-transform:capitalize;">${c.type}</div>
+            </div>
+          </div>
+          ${c.custom ? `<button data-del-cat="${c.id}" style="color:var(--expense);font-size:15px;padding:4px 6px;">✕</button>` : ""}
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-del-cat]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delCat;
+          state.categories = state.categories.filter((c) => c.id !== id);
+          state.unsavedChanges = true;
+          await persistState();
+          renderManage();
+          showToast("Custom category removed");
+        });
+      });
+    }
+
+    function openAddCatModal(defaultType = "expense") {
+      newCatType = defaultType;
+      newCatEmoji = EMOJI_CHOICES[0];
+      newCatColor = COLOR_CHOICES[0];
+      $("newCatNameInput").value = "";
+      $("newCatExpBtn").classList.toggle("active", newCatType === "expense");
+      $("newCatIncBtn").classList.toggle("active", newCatType === "income");
+      renderEmojiAndColorPickers();
+      $("addCatBackdrop").classList.add("open");
+    }
+
+    function renderEmojiAndColorPickers() {
+      $("emojiGrid").innerHTML = EMOJI_CHOICES.map((em) => `
+        <button class="emoji-opt ${em === newCatEmoji ? "active" : ""}" data-em="${em}">${em}</button>
+      `).join("");
+      $("emojiGrid").querySelectorAll(".emoji-opt").forEach((b) => {
+        b.addEventListener("click", () => { newCatEmoji = b.dataset.em; renderEmojiAndColorPickers(); });
+      });
+
+      $("colorRow").innerHTML = COLOR_CHOICES.map((col) => `
+        <button class="color-swatch ${col === newCatColor ? "active" : ""}" data-col="${col}" style="background:${col};"></button>
+      `).join("");
+      $("colorRow").querySelectorAll(".color-swatch").forEach((b) => {
+        b.addEventListener("click", () => { newCatColor = b.dataset.col; renderEmojiAndColorPickers(); });
+      });
+    }
+
+    async function saveNewCategory() {
+      const name = $("newCatNameInput").value.trim();
+      if (!name) { showToast("Enter a category name"); return; }
+      const id = `${name.replace(/\s+/g, "_")}_${Date.now().toString(36)}`;
+      state.categories.push({
+        id,
+        name,
+        type: newCatType,
+        icon: newCatEmoji,
+        color: newCatColor,
+        custom: true
+      });
+      state.unsavedChanges = true;
+      await persistState();
+      $("addCatBackdrop").classList.remove("open");
+
+      // If Add Transaction sheet is open, auto-select the new category
+      if ($("addSheetBackdrop").classList.contains("open") && sheetType === newCatType) {
+        sheetCatId = id;
+        renderSheetCarousel();
+      }
+      renderAll();
+      showToast(`Category "${name}" added`);
+    }
+
+    function openTxActionSheet(tx) {
+      activeTxId = tx.id;
+      const cat = getCategory(tx.category, tx.type);
+      $("txActionTitle").textContent = `${cat.icon} ${tx.note || cat.name}`;
+      $("txActionMeta").textContent = `${formatINR(tx.amount)} · ${cat.name} · ${tx.mode || "UPI"} · ${tx.date}`;
+      $("txActionBackdrop").classList.add("open");
+    }
+
+    function exportJSONBackup() {
+      const payload = {
+        app: "RupeeFlow",
+        version: 2,
+        currency: "INR",
+        exportedAt: new Date().toISOString(),
+        categories: state.categories,
+        transactions: state.transactions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      downloadBlob(blob, "expenses-backup.json");
+      state.unsavedChanges = false;
+      state.lastSavedAt = new Date().toISOString();
+      persistState();
+      renderSyncBadges();
+      showToast("Saved expenses-backup.json to Files");
+    }
+
+    function handleJsonFileUpload(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          const list = Array.isArray(data) ? data : data.transactions;
+          if (!Array.isArray(list)) throw new Error("Invalid file");
+          openConfirm(
+            "Restore Backup File",
+            `Found ${list.length} transactions in "${file.name}". Would you like to merge or replace your current data?`,
+            [
+              {
+                label: "Merge with Existing",
+                cls: "btn-primary",
+                onClick: async () => {
+                  const map = new Map(state.transactions.map((t) => [t.id, t]));
+                  list.forEach((t) => map.set(t.id || `imp-${Math.random()}`, t));
+                  state.transactions = Array.from(map.values());
+                  if (Array.isArray(data.categories)) {
+                    const cMap = new Map(state.categories.map((c) => [c.id, c]));
+                    data.categories.forEach((c) => cMap.set(c.id, c));
+                    state.categories = Array.from(cMap.values());
+                  }
+                  state.unsavedChanges = true;
+                  await persistState();
+                  renderAll();
+                  showToast("Backup merged");
+                }
+              },
+              {
+                label: "Replace All Data",
+                cls: "btn-danger-soft",
+                onClick: async () => {
+                  state.transactions = list;
+                  if (Array.isArray(data.categories) && data.categories.length) state.categories = data.categories;
+                  state.unsavedChanges = false;
+                  state.lastSavedAt = new Date().toISOString();
+                  await persistState();
+                  renderAll();
+                  showToast("Backup restored");
+                }
+              }
+            ]
+          );
+        } catch {
+          showToast("Invalid JSON backup file");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      if (!state.transactions.length) { showToast("No transactions to export"); return; }
+      const header = "Date,Type,Category,PaymentMode,Note,Amount_INR";
+      const rows = [...state.transactions]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((t) => [
+          t.date,
+          t.type,
+          `"${String(t.category).replace(/"/g, '""')}"`,
+          t.mode || "UPI",
+          `"${String(t.note || "").replace(/"/g, '""')}"`,
+          Number(t.amount).toFixed(2)
+        ].join(","));
+      downloadBlob(new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" }), "expenses-export.csv");
+      showToast("CSV exported");
+    }
+
+    /* =====================================================================
+       12. UTILITIES
+       ===================================================================== */
+    function openConfirm(title, desc, buttons) {
+      $("confirmTitle").textContent = title;
+      $("confirmDesc").textContent = desc;
+      const wrap = $("confirmActions");
+      wrap.innerHTML = "";
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.className = `btn ${b.cls} btn-full`;
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => {
+          $("confirmBackdrop").classList.remove("open");
+          b.onClick();
+        });
+        wrap.appendChild(btn);
+      });
+      const cancel = document.createElement("button");
+      cancel.className = "btn btn-soft btn-full";
+      cancel.textContent = "Cancel";
+      cancel.addEventListener("click", () => $("confirmBackdrop").classList.remove("open"));
+      wrap.appendChild(cancel);
+      $("confirmBackdrop").classList.add("open");
+    }
+
+    function getCategory(id, type) {
+      return state.categories.find((c) => c.id === id) ||
+        state.categories.find((c) => c.type === type) ||
+        { id, name: id, icon: "📦", color: "#6C5CE7" };
+    }
+
+    function sumType(list, type) {
+      return list.filter((t) => t.type === type).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+    }
+
+    function getMonthKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function toISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function hexAlpha(hex, alpha) {
+      const h = (hex || "#6C5CE7").replace("#", "");
+      const r = parseInt(h.slice(0, 2), 16) || 108;
+      const g = parseInt(h.slice(2, 4), 16) || 92;
+      const b = parseInt(h.slice(4, 6), 16) || 231;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function animateCounter(el, target) {
+      const start = 0;
+      const dur = 420;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = start + (target - start) * eased;
+        el.textContent = formatINR(cur, true);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = formatINR(target, true);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>
